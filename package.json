@@ -1,0 +1,38 @@
+{
+  "name": "custom-aes",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "prebuild": "rimraf dist",
+    "test:bit-permutation": "npm run build && node dist/test/bit-permutation.test.js",
+    "test:comparison": "npm run build && node dist/test/speed-comparison.test.js",
+    "test:string": "npm run build && node dist/test/string-encryption.test.js",
+    "test:block": "npm run build && node dist/test/block-encryption.test.js",
+    "test:file": "npm run build && node dist/test/file-encryption.test.js",
+    "test:avalanche": "npm run build && node dist/test/avalanche.test.js",
+    "test:cipher": "npm run build && node dist/test/test-comparison.test.js",
+    "dev:watch": "tsc-watch --target es2017 --outDir ./dist --onSuccess \"nodemon --enable-source-maps .\""
+  },
+  "keywords": [
+    "aes",
+    "custom aes",
+    "encryption",
+    "decryption"
+  ],
+  "author": "Jerico S. Baladhay",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/aes-js": "^3.1.1",
+    "@types/crypto-js": "^4.1.2",
+    "@types/node": "^16.18.126",
+    "rimraf": "^6.0.1",
+    "tsc-watch": "^6.0.4",
+    "tsx": "^4.23.12"
+  },
+  "dependencies": {
+    "aes-js": "^3.1.2",
+    "crypto-js": "^4.1.1"
+  }
+}
